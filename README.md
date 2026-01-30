@@ -1,73 +1,52 @@
-# React + TypeScript + Vite
+# Auction Engine Front
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and dynamic frontend for a real-time auction system, built with **React** and **Vite**.
 
-Currently, two official plugins are available:
+## Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ⏱️ **Dynamic Timers**: Precision countdowns for every auction item.
+- 📡 **Live Updates**: Real-time bid updates and status changes without page refreshes (WebSockets).
+- ✨ **Premium UX**: Modern design with smooth animations and a professional two-column detail layout.
+- 🔔 **Snackbar Notifications**: Instant visual feedback for successes and errors (e.g., "Bid too low").
+- 🖼️ **CDN Integration**: Support and rendering for high-quality product images.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **Core**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **Styling**: Vanilla CSS (Custom UI kit)
+- **Real-time**: Socket.io-client
+- **Navigation**: React Router 6
 
-## Expanding the ESLint configuration
+## Local Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1. Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Node.js** installed
+- Running backend [Auction Engine API](../auction-engine-api)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 2. Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Development Mode
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+yarn dev
 ```
+
+The app will be available at `http://localhost:5173`.
+
+## Main Pages
+
+- **Home**: A grid of all available auctions with status filtering and compact timers.
+- **Auction Details**: Deep dive into item descriptions, high-res images, full bid history, and participation forms.
+
+## Future Enhancements
+
+- 📱 **Mobile App**: Adapt the interface for React Native or enhance PWA features.
+- 📊 **User Dashboard**: Track personal bidding history and wins.
+- 🌓 **Dark Mode**: Add a sleek dark theme toggle.
+- 🌐 **Localization**: Multi-language support (i18next).

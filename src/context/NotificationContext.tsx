@@ -55,11 +55,11 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({
   );
 };
 
-export const useNotification = () => {
+export const UseNotification = () => {
   const context = useContext(NotificationContext);
   if (!context) {
     throw new Error(
-      "useNotification must be used within a NotificationProvider",
+      "UseNotification must be used within a NotificationProvider",
     );
   }
   return context;

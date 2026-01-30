@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNotification } from "../context/NotificationContext";
+import { UseNotification } from "../context/NotificationContext";
 
 interface PlaceBidFormProps {
   minAmount: number;
@@ -16,7 +16,7 @@ const PlaceBidForm: React.FC<PlaceBidFormProps> = ({
 }) => {
   const [amount, setAmount] = useState<string>(minAmount.toString());
   const [loading, setLoading] = useState(false);
-  const { showNotification } = useNotification();
+  const { showNotification } = UseNotification();
 
   // Update amount when minAmount changes (real-time competitive bidding)
   useEffect(() => {

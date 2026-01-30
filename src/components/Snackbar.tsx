@@ -1,8 +1,7 @@
-import React from "react";
-import { useNotification } from "../context/NotificationContext";
+import { UseNotification } from "../context/NotificationContext";
 
 const Snackbar: React.FC = () => {
-  const { notifications, hideNotification } = useNotification();
+  const { notifications, hideNotification } = UseNotification();
 
   if (notifications.length === 0) return null;
 

@@ -32,7 +32,7 @@ const AuctionDetailsPage: React.FC = () => {
     fetchAuction();
 
     return subscribeToAuctionUpdates(
-      (newBid: Bid) => {
+      (newBid: Bid & { auctionEndsAt?: string }) => {
         setAuction((prev) => {
           if (!prev) return prev;
           const currentBids = prev.bids || [];
@@ -42,7 +42,7 @@ const AuctionDetailsPage: React.FC = () => {
             ...prev,
             currentPrice: newBid.amount,
             bids: [newBid, ...currentBids],
-            endsAt: prev.endsAt,
+            endsAt: newBid.auctionEndsAt || prev.endsAt,
           };
         });
       },
@@ -404,7 +404,7 @@ const AuctionDetailsPage: React.FC = () => {
             display: "flex",
             alignItems: "center",
             gap: "1rem",
-            marginBottom: "2rem",
+            marginBottom: "1rem",
           }}
         >
           <h2 style={{ margin: 0, fontSize: "1.75rem", fontWeight: 800 }}>

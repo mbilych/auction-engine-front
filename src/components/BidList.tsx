@@ -12,8 +12,7 @@ const BidList: React.FC<BidListProps> = ({ bids }) => {
   );
 
   return (
-    <div style={{ marginTop: "20px" }}>
-      <h3>Bids History</h3>
+    <div style={{ marginTop: "10px" }}>
       <ul style={{ listStyle: "none", padding: 0 }}>
         {sortedBids.map((bid) => (
           <li

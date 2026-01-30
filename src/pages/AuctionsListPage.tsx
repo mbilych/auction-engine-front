@@ -53,6 +53,29 @@ const AuctionsListPage: React.FC = () => {
       >
         {auctions.map((auction) => (
           <div key={auction.id} className="card">
+            {auction.thumbnail && (
+              <div
+                style={{
+                  width: "100%",
+                  height: "180px",
+                  borderRadius: "8px",
+                  overflow: "hidden",
+                  marginBottom: "1rem",
+                  background: "#f1f5f9",
+                }}
+              >
+                <img
+                  src={`http://localhost:8555${auction.thumbnail}`}
+                  alt={auction.title}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              </div>
+            )}
+
             <div
               style={{
                 display: "flex",

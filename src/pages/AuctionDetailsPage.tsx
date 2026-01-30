@@ -132,6 +132,29 @@ const AuctionDetailsPage: React.FC = () => {
           }}
         >
           <div>
+            {auction.thumbnail && (
+              <div
+                style={{
+                  width: "100%",
+                  height: "300px",
+                  borderRadius: "12px",
+                  overflow: "hidden",
+                  marginBottom: "1.5rem",
+                  background: "#f8fafc",
+                }}
+              >
+                <img
+                  src={`http://localhost:8555${auction.thumbnail}`}
+                  alt={auction.title}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              </div>
+            )}
+
             <div
               style={{
                 background: "#f8fafc",

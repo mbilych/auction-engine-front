@@ -179,7 +179,7 @@ const AuctionDetailsPage: React.FC = () => {
                 }}
               >
                 <img
-                  src={`http://localhost:8555${auction.thumbnail}`}
+                  src={`${import.meta.env.VITE_API_URL || "http://localhost:8555"}${auction.thumbnail}`}
                   alt={auction.title}
                   style={{
                     width: "100%",

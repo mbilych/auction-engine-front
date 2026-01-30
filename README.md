@@ -31,7 +31,17 @@ A modern and dynamic frontend for a real-time auction system, built with **React
 yarn install
 ```
 
-### 3. Development Mode
+### 3. Environment Configuration
+
+Create a `.env` file in the root directory and set the backend API URL:
+
+```env
+VITE_API_URL=http://localhost:8555
+```
+
+You can use `.env.example` as a template.
+
+### 4. Development Mode
 
 ```bash
 yarn dev

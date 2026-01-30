@@ -1,6 +1,6 @@
 import type { Auction, Bid } from '../types/auction.types';
 
-const API_BASE_URL = 'http://localhost:8555';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8555';
 
 export const auctionsApi = {
   getAuctions: async (): Promise<Auction[]> => {

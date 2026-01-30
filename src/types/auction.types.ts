@@ -23,5 +23,8 @@ export interface Auction {
   startsAt: string;
   endsAt: string;
   winnerBidId?: string;
+  winnerUserId?: string;
   bids?: Bid[];
+  createdAt?: string;
+  updatedAt?: string;
 }

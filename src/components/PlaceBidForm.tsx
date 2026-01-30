@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNotification } from "../context/NotificationContext";
 
 interface PlaceBidFormProps {
   minAmount: number;
@@ -15,7 +16,7 @@ const PlaceBidForm: React.FC<PlaceBidFormProps> = ({
 }) => {
   const [amount, setAmount] = useState<string>(minAmount.toString());
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { showNotification } = useNotification();
 
   // Update amount when minAmount changes (real-time competitive bidding)
   useEffect(() => {
@@ -26,17 +27,17 @@ const PlaceBidForm: React.FC<PlaceBidFormProps> = ({
     e.preventDefault();
     const numAmount = parseFloat(amount);
     if (isNaN(numAmount) || numAmount < minAmount) {
-      setError(`Minimum bid is ${minAmount}`);
+      showNotification(`Minimum bid is ${minAmount}`, "error");
       return;
     }
 
     try {
       setLoading(true);
-      setError(null);
       await onBid(numAmount);
-      // We don't need to manually update here as the socket will trigger a prop change
+      showNotification(`Bid of $${numAmount} placed successfully!`, "success");
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to place bid");
+      const msg = err instanceof Error ? err.message : "Failed to place bid";
+      showNotification(msg, "error");
     } finally {
       setLoading(false);
     }
@@ -71,22 +72,12 @@ const PlaceBidForm: React.FC<PlaceBidFormProps> = ({
             border: "none",
             borderRadius: "8px",
             fontSize: "1rem",
+            cursor: loading ? "wait" : "pointer",
           }}
         >
           {loading ? "..." : "Place Bid"}
         </button>
       </div>
-      {error && (
-        <div
-          style={{
-            color: "var(--danger)",
-            marginTop: "8px",
-            fontSize: "0.875rem",
-          }}
-        >
-          {error}
-        </div>
-      )}
     </form>
   );
 };
